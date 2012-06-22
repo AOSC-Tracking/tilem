@@ -1,0 +1,42 @@
+prefix = @prefix@
+exec_prefix = @exec_prefix@
+datarootdir = @datarootdir@
+bindir = @bindir@
+datadir = @datadir@
+pkgdatadir = @datadir@/tilem2
+mandir = @mandir@
+
+top_builddir = @top_builddir@
+top_srcdir = @top_srcdir@
+srcdir = @srcdir@
+VPATH = @srcdir@
+@SET_MAKE@
+SHELL = @SHELL@
+
+INSTALL = @INSTALL@
+
+distname = @PACKAGE_TARNAME@-@PACKAGE_VERSION@
+all:
+
+install:
+	$(INSTALL) -d $(DESTDIR)$(mandir)/man1/
+	$(INSTALL) tilem2.1 $(DESTDIR)$(mandir)/man1/tilem2.1
+	gzip $(DESTDIR)$(mandir)/man1/tilem2.1
+
+uninstall:
+	rm -f $(DESTDIR)$(mandir)/man1/tilem2.1.gz
+
+clean:
+
+distclean:
+
+Makefile: Makefile.in $(top_builddir)/config.status
+	cd $(top_builddir) && $(SHELL) ./config.status
+
+uninstall-home:
+	$(MAKE) uninstall \
+	  bindir=$(HOME)/bin \
+	  datarootdir=$${XDG_DATA_HOME:-$(HOME)/.local/share}
+
+.PRECIOUS: Makefile $(top_builddir)/config.status
+.PHONY: all clean install uninstall

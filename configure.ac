@@ -168,5 +168,6 @@ AC_CONFIG_FILES([Makefile
                  gui/Makefile
                  gui/tilem2.rc
                  installer/win32/Makefile
-                 installer/win32/installer.nsi])
+                 installer/win32/installer.nsi
+                 man/Makefile])
 AC_OUTPUT

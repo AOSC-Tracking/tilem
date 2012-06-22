@@ -32,26 +32,31 @@ distfiles = CHANGELOG COPYING INSTALL KEYS NEWS README THANKS TODO \
 	gui/Makefile.in gui/*.c gui/*.h gui/*.ico gui/*.rc.in \
 	installer/win32/Makefile.in \
 	installer/win32/installer.nsi.in installer/win32/gtkrc \
-	installer/win32/COPYING-ZLIB installer/win32/COPYING-PIXMAN
+	installer/win32/COPYING-ZLIB installer/win32/COPYING-PIXMAN \
+	man/Makefile.in
 
 all:
 	cd emu && $(MAKE)
 	cd db && $(MAKE)
 	cd gui && $(MAKE)
+	cd man && $(MAKE)
 
 clean:
 	cd emu && $(MAKE) clean
 	cd db && $(MAKE) clean
 	cd gui && $(MAKE) clean
 	cd installer/win32 && $(MAKE) clean
+	cd man && $(MAKE) clean
 
 install: all
 	cd gui && $(MAKE) install
 	cd data && $(MAKE) install
+	cd man && $(MAKE) install
 
 uninstall:
 	cd gui && $(MAKE) uninstall
 	cd data && $(MAKE) uninstall
+	cd man && $(MAKE) uninstall
 
 install-home: all
 	$(MAKE) install \
@@ -68,7 +73,7 @@ distclean: clean
 	rm -rf autom4te.cache
 	rm -f installer/win32/Makefile installer/win32/installer.nsi
 	rm -f gui/tilem2.rc
-	rm -f Makefile emu/Makefile db/Makefile gui/Makefile data/Makefile
+	rm -f Makefile emu/Makefile db/Makefile gui/Makefile data/Makefile man/Makefile
 
 dist:
 	rm -rf $(distname)
